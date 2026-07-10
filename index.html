@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리 반 알림장</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Jua', sans-serif;
+            background-color: #f3e5ab;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .blackboard {
+            background-color: #2d5a27;
+            border: 20px solid #5d4037;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-radius: 25px;
+            color: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            position: relative;
+        }
+        .chalk-input {
+            background: transparent;
+            border-bottom: 2px dashed #a5d6a7;
+            width: 100%;
+            outline: none;
+            padding: 8px;
+            font-family: 'Jua', sans-serif;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+        .chalk-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .grade-btn {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Jua', sans-serif;
+        }
+        .grade-btn:hover {
+            transform: translateY(-5px);
+            background-color: #d97706;
+        }
+        .nav-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        .refresh-btn {
+            background-color: #ef4444;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: 3px solid #b91c1c;
+            margin-top: 20px;
+        }
+        .refresh-btn:hover {
+            background-color: #b91c1c;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app" class="w-full flex justify-center">
+        
+        <!-- View 1: Grade Selection -->
+        <div id="grade-view" class="text-center w-full max-w-2xl">
+            <h1 class="text-5xl font-bold text-amber-900 mb-2">우리 반 알림장 ✨</h1>
+            <p class="text-2xl text-amber-800 mb-8">학년을 선택해주세요!</p>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <button onclick="selectGrade(1)" class="grade-btn bg-amber-600 text-white p-6 rounded-2xl text-2xl shadow-xl">1학년 🐣</button>
+                <button onclick="selectGrade(2)" class="grade-btn bg-amber-600 text-white p-6 rounded-2xl text-2xl shadow-xl">2학년 🐥</button>
+                <button onclick="selectGrade(3)" class="grade-btn bg-amber-600 text-white p-6 rounded-2xl text-2xl shadow-xl">3학년 🏃</button>
+                <button onclick="selectGrade(4)" class="grade-btn bg-amber-600 text-white p-6 rounded-2xl text-2xl shadow-xl">4학년 🎒</button>
+                <button onclick="selectGrade(5)" class="grade-btn bg-amber-600 text-white p-6 rounded-2xl text-2xl shadow-xl">5학년 💡</button>
+                <button onclick="selectGrade(6)" class="grade-btn bg-amber-600 text-white p-6 rounded-2xl text-2xl shadow-xl">6학년 🌟</button>
+            </div>
+        </div>
+
+        <!-- View 2: Blackboard Board -->
+        <div id="board-view" class="hidden blackboard">
+            <div class="flex justify-between items-center mb-6">
+                <button onclick="showView('grade-view')" class="nav-btn">⬅️</button>
+                <button onclick="showView('greeting-view')" class="nav-btn">➡️</button>
+            </div>
+            
+            <h2 id="grade-display" class="text-4xl text-center mb-8 border-b-4 border-white pb-4 tracking-wide"></h2>
+            
+            <div id="notice-list" class="space-y-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-yellow-300 text-3xl font-bold">1.</span>
+                    <input type="text" id="safety-notice" readonly class="chalk-input text-yellow-300">
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-white text-3xl">2.</span>
+                    <input type="text" placeholder="오늘의 할 일을 적어보세요..." class="chalk-input">
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-white text-3xl">3.</span>
+                    <input type="text" placeholder="내용을 입력하세요..." class="chalk-input">
+                </div>
+            </div>
+
+            <div class="flex justify-center mt-6">
+                <button onclick="refreshSafetyNotice()" class="refresh-btn shadow-xl">🔄 안전 문구 바꾸기</button>
+            </div>
+        </div>
+
+        <!-- View 3: Greeting Screen -->
+        <div id="greeting-view" class="hidden blackboard text-center">
+            <div class="flex justify-start mb-6">
+                <button onclick="showView('board-view')" class="nav-btn">⬅️</button>
+            </div>
+            <h2 class="text-4xl mb-8 border-b-4 border-white pb-4">인사하기</h2>
+            <div class="flex flex-col items-center justify-center h-48 space-y-4">
+                <p class="text-3xl leading-relaxed">오늘도 선생님 감사합니다.<br>친구들아 고마워.<br>사랑합니다! ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-8 text-xl text-amber-900 font-bold">
+        made by lim teacher❤️
+    </footer>
+
+    <script>
+        const safetyPhrases = [
+            "복도에서는 항상 천천히 걸어요! 🚶",
+            "교실에서는 의자를 넣고 바르게 앉아요! 🪑",
+            "계단을 내려갈 때는 난간을 꼭 잡아요! 🪜",
+            "길을 건널 때는 좌우를 잘 살펴요! 🚦",
+            "친구와 다투지 않고 예쁜 말만 사용해요! 😊",
+            "쉬는 시간에는 무리하게 뛰지 않아요! 🎈"
+        ];
+
+        function showView(viewId) {
+            document.getElementById('grade-view').classList.add('hidden');
+            document.getElementById('board-view').classList.add('hidden');
+            document.getElementById('greeting-view').classList.add('hidden');
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+        function selectGrade(grade) {
+            document.getElementById('grade-display').innerText = `${grade}학년 우리반 알림장`;
+            refreshSafetyNotice();
+            showView('board-view');
+        }
+
+        function refreshSafetyNotice() {
+            const randomIndex = Math.floor(Math.random() * safetyPhrases.length);
+            document.getElementById('safety-notice').value = safetyPhrases[randomIndex];
+        }
+    </script>
+</body>
+</html>
